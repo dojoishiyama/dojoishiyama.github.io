@@ -944,23 +944,21 @@
   .buscador { transition: border-color .4s ease; }
   .buscador:focus { border-color: var(--shu); outline: none; }
 
-  /* enso: el circulo zen se traza al llegar al final, abierto como manda el wabi-sabi */
-  .enso { display: block; width: 76px; height: 76px; margin: 0 auto 14px; color: var(--ink-3); }
-  .enso circle {
-    fill: none; stroke: currentColor; stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 220;
-    stroke-dashoffset: 220;
-    transform: rotate(-98deg);
-    transform-origin: center;
+  /* logo de cierre: se estampa como un sello al llegar al final */
+  .cierre-logo {
+    display: block;
+    width: 84px; height: 84px;
+    margin: 0 auto 14px;
+    border-radius: 18px;
+    object-fit: cover;
+    box-shadow: 0 2px 14px -3px rgba(0,0,0,.55);
   }
-  .cierre.vis .enso circle { transition: stroke-dashoffset 2.6s cubic-bezier(.4,0,.25,1) .25s; stroke-dashoffset: 14; }
+  .cierre.vis .cierre-logo { animation: stamp .65s cubic-bezier(.34,1.35,.5,1) .2s backwards; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .nodo { opacity: 1; }
     .reveal { opacity: 1; transform: none; }
-    .enso circle { stroke-dashoffset: 14; }
   }
 
   /* ---------- noticia: seminario y exámenes ---------- */
@@ -1382,7 +1380,7 @@
     </section>
 
     <div class="cierre">
-      <svg class="enso" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35"/></svg>
+      <img class="cierre-logo" src="img/logo.jpg" alt="Logo del Dojo Katsuya Ishiyama">
       <div class="k jp">在道場、皆平等</div>
       <div class="t">En el dojo somos todos iguales</div>
     </div>
