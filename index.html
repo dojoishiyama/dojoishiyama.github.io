@@ -173,6 +173,9 @@
   .portada {
     display: block;
     width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 45%;
     border-bottom: 1px solid var(--line);
   }
 
@@ -959,6 +962,221 @@
     .reveal { opacity: 1; transform: none; }
     .enso circle { stroke-dashoffset: 14; }
   }
+
+  /* ---------- noticia: seminario y exámenes ---------- */
+  .noticia-lead {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .noticia-d + .noticia-d { margin-top: 8px; }
+  .galeria-t {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 18px 0 9px;
+  }
+  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .galeria img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    display: block;
+  }
+  [data-galeria] img { cursor: zoom-in; }
+  @media (hover: hover) {
+    [data-galeria] img { transition: filter .3s ease; }
+    [data-galeria] img:hover { filter: brightness(1.12); }
+  }
+
+  /* ---------- visor de fotos ---------- */
+  .lb {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(8, 6, 5, .95);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .lb[hidden] { display: none; }
+  .lb img { max-width: min(92vw, 1000px); max-height: 86vh; border-radius: 6px; display: block; }
+  .lb button {
+    position: absolute;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255, 255, 255, .1);
+    color: #fff;
+    font-size: 22px; line-height: 1;
+    cursor: pointer;
+  }
+  .lb button:hover { background: rgba(255, 255, 255, .2); }
+  .lb .x { top: 16px; right: 16px; }
+  .lb .ant { left: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .sig { right: 14px; top: 50%; transform: translateY(-50%); }
+  .lb .cnt {
+    position: absolute; bottom: 18px; left: 0; right: 0;
+    text-align: center;
+    font-family: var(--font-mono); font-size: 12px; color: #bbb;
+  }
+
+  /* ---------- horarios agrupados por día ---------- */
+  .dia + .dia { margin-top: 22px; }
+
+  /* marca en la barra (solo escritorio) */
+  nav.tabs .tabs-brand { display: none; }
+
+  /* ============================================================
+     TABLET: más ancho que un celular
+     ============================================================ */
+  @media (min-width: 700px) {
+    :root { --shell: 760px; }
+    .galeria { gap: 7px; }
+  }
+
+  /* ============================================================
+     ESCRITORIO: página completa, barra arriba, contenido en columnas
+     ============================================================ */
+  @media (min-width: 960px) {
+    :root { --shell: 1180px; --nav-h: 66px; }
+    body { background: var(--bg); }
+    .shell {
+      border-inline: 0;
+      padding-top: var(--nav-h);
+      padding-bottom: 0;
+    }
+    #ambient { max-width: none; }
+
+    /* barra de navegación arriba */
+    nav.tabs {
+      top: 0; bottom: auto;
+      max-width: none;
+      height: var(--nav-h);
+      padding: 0 max(32px, calc((100% - var(--shell)) / 2 + 32px));
+      display: flex; align-items: center; gap: 4px;
+      border-top: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    nav.tabs .tabs-brand {
+      display: flex; flex-direction: row; align-items: center; gap: 11px;
+      margin-right: auto;
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--ink);
+      cursor: pointer;
+      background: none; border: 0; padding: 0;
+    }
+    nav.tabs .tabs-brand img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; }
+    nav.tabs button:not(.tabs-brand) {
+      flex-direction: row; gap: 8px;
+      font-size: 14px;
+      padding: 9px 14px;
+      border-radius: 8px;
+    }
+    nav.tabs button:not(.tabs-brand) svg { width: 18px; height: 18px; }
+    nav.tabs button[aria-current="page"] { background: var(--shu-soft); }
+    nav.tabs button[aria-current="page"] svg { transform: none; }
+
+    /* tipografía más grande */
+    .hero h1 { font-size: 48px; }
+    .hero .sub { font-size: 16.5px; margin-top: 12px; }
+    .lema { font-size: 18px; }
+    .hanko { width: 76px; height: 76px; border-radius: 18px; }
+    .blk-head { margin-bottom: 24px; }
+    .blk-head h2 { font-size: 27px; }
+    .blk-head .kanji { font-size: 22px; }
+    section.blk { padding: 60px 56px; }
+
+    /* portada: texto a la izquierda, foto a la derecha */
+    .top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line);
+    }
+    .top .hero {
+      border-bottom: 0;
+      padding: 72px 56px;
+      align-self: center;
+    }
+    .top .portada {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 520px;
+      max-height: 640px;
+      border-bottom: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    /* noticia: foto principal a la izquierda, texto a la derecha, galería abajo */
+    .noticia-card {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      column-gap: 36px;
+      padding: 26px;
+    }
+    .noticia-card > .noticia-lead { grid-row: 1 / span 2; margin-bottom: 0; }
+    .noticia-card > .noticia-txt { align-self: center; }
+    .noticia-card > .galeria-bloque { grid-column: 1 / -1; }
+    .noticia-t { font-size: 28px; }
+    .noticia-d { font-size: 15.5px; line-height: 1.65; }
+    .noticia-datos .nd { font-size: 14.5px; }
+    .galeria { grid-template-columns: repeat(8, 1fr); gap: 8px; }
+    .galeria-t { margin-top: 26px; }
+
+    /* linaje: retrato a la izquierda, línea a la derecha */
+    .blk-linaje {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      column-gap: 60px;
+      align-items: start;
+    }
+    .blk-linaje > .blk-head { grid-column: 1 / -1; }
+    .blk-linaje > .retrato { grid-row: 2 / span 2; margin: 0; max-width: none; }
+    .blk-linaje > .linaje, .blk-linaje > .nota { grid-column: 2; }
+    .blk-linaje .nodo .nom { font-size: 19px; }
+    .blk-linaje .nodo .rol { font-size: 14.5px; }
+    .nota { font-size: 15px; padding: 16px 18px; }
+
+    /* tarjetas en columnas */
+    .artes, .caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .arte { grid-template-columns: 150px 1fr; gap: 20px; padding: 16px; }
+    .arte img { width: 150px; height: 150px; }
+    .arte h3 { font-size: 20px; }
+    .arte p, .camino .d { font-size: 14px; }
+    .camino { padding: 18px 20px; }
+    .camino .t { font-size: 18px; }
+    .blk-avales { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .blk-avales > .blk-head { grid-column: 1 / -1; }
+    .aval-doc + .aval-doc { margin-top: 0; }
+    .adc-t { font-size: 17px; }
+    .adc-s { font-size: 14px; }
+    .hoy-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hoy-lista > p { grid-column: 1 / -1; }
+    .fotos { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .fotos .foto { aspect-ratio: 3 / 4; }
+    .contacto { flex-direction: row; }
+    .contacto .btn { flex: 1; margin-top: 4px; }
+    .cierre { padding: 56px 22px 64px; }
+
+    /* el resto de las pestañas: columna de lectura centrada */
+    .view:not(#v-dojo) > section.blk { max-width: 920px; margin: 0 auto; }
+    #v-horarios > section.blk { max-width: 1180px; }
+    #grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+    .dia + .dia { margin-top: 0; }
+    #v-horarios .btn { max-width: 420px; margin-left: auto; margin-right: auto; }
+    .disc-img { max-height: 460px; }
+    .avatar { width: 84px; height: 84px; }
+    .maestro .bio { font-size: 15px; }
+    .producto { display: grid; grid-template-columns: 400px 1fr; }
+    .prod-cover { height: 100%; object-fit: cover; object-position: 100% center; border-bottom: 0; border-right: 1px solid var(--line); }
+    .prod-body { padding: 28px 30px; }
+  }
 </style>
 </head>
 <body>
@@ -967,6 +1185,7 @@
 
   <!-- ══════════ DOJO (home) ══════════ -->
   <div class="view is-active" id="v-dojo">
+    <div class="top">
     <header class="hero">
       <img class="hanko" src="img/logo.jpg" alt="Logo del Dojo Katsuya Ishiyama">
       <h1>Dojo Katsuya Ishiyama</h1>
@@ -979,9 +1198,50 @@
       </div>
     </header>
 
-    <img class="portada" src="img/clase-karate.jpg" alt="Alumnos en seiza durante la clase de karate en el dojo">
+    <img class="portada" src="img/entrenamiento-grupo.jpg" alt="Alumnos de todas las edades entrenando karate en el dojo">
+    </div>
 
-    <section class="blk">
+    <!-- ══ Noticia: seminario del Sensei Miguel Guerra y exámenes de grado ══ -->
+    <section class="blk" id="noticia">
+      <div class="blk-head"><span class="kanji jp">新</span><h2>Noticia</h2></div>
+      <div class="noticia-card" data-galeria>
+        <img class="noticia-lead" src="img/guerra-seminario.jpg" alt="El Sensei Miguel Guerra dando el seminario en el dojo">
+        <div class="noticia-txt">
+          <span class="noticia-tag">Seminario y exámenes de grado</span>
+          <h3 class="noticia-t">El Sensei Miguel Guerra dio un seminario en el dojo</h3>
+          <p class="noticia-d">El Sensei Miguel Guerra, uno de los pioneros del Shotokan en Uruguay y en Maldonado, vino al Dojo Katsuya Ishiyama a dar un seminario. Durante unos dieciséis años fue el maestro de Nicolás Pereira en la JKA.</p>
+          <p class="noticia-d">Ese mismo día se tomaron exámenes de grado. Felicitaciones a todos los alumnos que rindieron: cada cinturón nuevo es el resultado de meses de práctica.</p>
+          <div class="noticia-datos">
+            <div class="nd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Seminario con el Sensei Miguel Guerra</span></div>
+            <div class="nd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M7 12v6M17 12v6"/><path d="M12 12l-3-6M12 12l3-6"/></svg><span>Exámenes de grado el mismo día</span></div>
+            <div class="nd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 0 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Dojo Katsuya Ishiyama · Altos de la Laguna, Maldonado</span></div>
+          </div>
+        </div>
+        <div class="galeria-bloque">
+          <div class="galeria-t">Fotos de la jornada · tocá una para verla grande</div>
+          <div class="galeria">
+            <img src="img/jornada/01.jpg" alt="El Sensei Miguel Guerra corrigiendo a un alumno" loading="lazy">
+            <img src="img/jornada/20.jpg" alt="El Sensei Miguel Guerra durante el seminario" loading="lazy">
+            <img src="img/jornada/10.jpg" alt="Alumnos formados en fila durante el examen" loading="lazy">
+            <img src="img/jornada/03.jpg" alt="Alumnas practicando patadas" loading="lazy">
+            <img src="img/jornada/05.jpg" alt="Alumna de cinturón azul en kata" loading="lazy">
+            <img src="img/jornada/07.jpg" alt="Alumna de cinturón azul marcando un golpe" loading="lazy">
+            <img src="img/jornada/08.jpg" alt="Alumnos entrenando kihon en grupo" loading="lazy">
+            <img src="img/jornada/16.jpg" alt="Alumnos de cinturón verde en acción" loading="lazy">
+            <img src="img/jornada/18.jpg" alt="Alumnas esperando su turno en el examen" loading="lazy">
+            <img src="img/jornada/23.jpg" alt="Alumno adulto marcando una patada" loading="lazy">
+            <img src="img/jornada/24.jpg" alt="Alumnos en posición baja durante el entrenamiento" loading="lazy">
+            <img src="img/jornada/25.jpg" alt="Alumno de cinturón marrón en kihon" loading="lazy">
+            <img src="img/jornada/26.jpg" alt="Alumno de cinturón verde marcando un golpe" loading="lazy">
+            <img src="img/jornada/28.jpg" alt="Alumna de cinturón celeste marcando un golpe" loading="lazy">
+            <img src="img/jornada/31.jpg" alt="Alumnos en posición de guardia" loading="lazy">
+            <img src="img/jornada/32.jpg" alt="Alumno adulto marcando un bloqueo alto" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk blk-linaje">
       <div class="blk-head"><span class="kanji jp">系</span><h2>El linaje</h2></div>
       <figure class="retrato">
         <img src="img/ishiyama.jpg" alt="Retrato del Shihan Katsuya Ishiyama en dogi">
@@ -1026,7 +1286,7 @@
       <div class="blk-head"><span class="kanji jp">二</span><h2>Nuestras dos artes</h2></div>
       <div class="artes">
         <article class="arte" style="--c: var(--shu)">
-          <img src="img/karate-makiwara.jpg" alt="Karate Shotokan">
+          <img src="img/karate-nico.jpg" alt="El Sensei Nicolás Pereira en posición de karate" style="object-position: center 30%">
           <div>
             <div class="ja jp">空手道</div>
             <h3>Karate Shotokan</h3>
@@ -1069,7 +1329,7 @@
       </div>
     </section>
 
-    <section class="blk">
+    <section class="blk blk-avales">
       <div class="blk-head"><span class="kanji jp">証</span><h2>Reconocimiento oficial</h2></div>
       <a class="aval-doc" href="img/certificado-mec.jpg" target="_blank" rel="noopener">
         <img src="img/certificado-mec.jpg" alt="Certificado del MEC: personería jurídica de la Asociación Sudamericana Cultural Japonesa">
@@ -1096,11 +1356,13 @@
 
     <section class="blk">
       <div class="blk-head"><span class="kanji jp">場</span><h2>El lugar</h2></div>
-      <div class="fotos">
-        <img class="foto" src="img/fogon.jpg" alt="La fachada del dojo de noche, con la comunidad alrededor del fogón">
-        <img class="foto" src="img/nico-lucas.jpg" alt="El Sensei Nicolás Pereira con su hermano en el dojo">
-        <img class="foto" src="img/tatami-bjj.jpg" alt="El tatami durante una clase de jiu-jitsu">
-        <img class="foto" src="img/examen.jpg" alt="Examen de grado: alumnos en seiza esperando su turno">
+      <div class="fotos" data-galeria>
+        <img class="foto" src="img/fogon.jpg" alt="La fachada del dojo de noche, con la comunidad alrededor del fogón" loading="lazy">
+        <img class="foto" src="img/jornada/15.jpg" alt="El salón de madera del dojo durante el entrenamiento" loading="lazy">
+        <img class="foto" src="img/jornada/30.jpg" alt="Alumnos practicando patadas bajo las lámparas del dojo" loading="lazy">
+        <img class="foto" src="img/tatami-bjj.jpg" alt="El tatami durante una clase de jiu-jitsu" loading="lazy">
+        <img class="foto" src="img/jornada/27.jpg" alt="Alumnos de todas las edades entrenando juntos" loading="lazy">
+        <img class="foto" src="img/jornada/02.jpg" alt="Alumno de cinturón azul en kata, con los afiches del dojo atrás" loading="lazy">
       </div>
     </section>
 
@@ -1187,7 +1449,7 @@
 
       <article class="maestro" style="--c: var(--shu); --c-soft: var(--shu-soft)">
         <div class="maestro-top">
-          <img class="avatar" src="img/nico.jpg" alt="Nicolás Pereira">
+          <img class="avatar" src="img/nico-avatar.jpg" alt="Nicolás Pereira">
           <div>
             <div class="maestro-h">
               <h3>Nicolás Pereira</h3>
@@ -1237,13 +1499,13 @@
       <article class="maestro raiz" style="--c: var(--shu); --c-soft: var(--shu-soft)">
         <div class="eyebrow" style="color:var(--ink-3);margin-bottom:14px">Raíces · la formación de Nicolás</div>
         <figure class="retrato" style="max-width:220px">
-          <img src="img/guerra.jpg" alt="Sensei Miguel Guerra">
+          <img src="img/guerra-seminario.jpg" alt="Sensei Miguel Guerra dando un seminario en el dojo">
           <figcaption>Sensei Miguel Guerra<span>Pionero del Shotokan en Uruguay y Maldonado</span></figcaption>
         </figure>
         <p class="bio">
           Otro gran pilar en el camino de Nicolás. Lo formó durante unos dieciséis años en la JKA, y es uno de los
           pioneros del Shotokan en Uruguay y, sin dudas, en Maldonado. En 2025 le entregó su cinturón, un gesto que
-          sella esa transmisión.
+          sella esa transmisión. Hoy vuelve al dojo como maestro invitado, a dar seminarios.
         </p>
       </article>
     </section>
@@ -1286,7 +1548,7 @@
           </div>
 
           <div class="prod-cred">
-            <img src="img/nico.jpg" alt="Nicolás Pereira">
+            <img src="img/nico-avatar.jpg" alt="Nicolás Pereira">
             <div>
               <div class="cr-n">Escrito por el Sensei Nicolás Pereira</div>
               <div class="cr-r">5.º Dan Shotokan · Director del Dojo Katsuya Ishiyama</div>
@@ -1363,7 +1625,18 @@
     </section>
   </div>
 
-  <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+  <nav class="tabs" id="tabs" aria-label="Secciones">
+    <button class="tabs-brand" id="tabs-brand" type="button"><img src="img/logo.jpg" alt=""><span>Dojo Katsuya Ishiyama</span></button>
+  </nav>
+</div>
+
+<!-- visor de fotos -->
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <img id="lb-img" alt="">
+  <button class="x" type="button" aria-label="Cerrar">✕</button>
+  <button class="ant" type="button" aria-label="Foto anterior">‹</button>
+  <button class="sig" type="button" aria-label="Foto siguiente">›</button>
+  <div class="cnt" id="lb-cnt"></div>
 </div>
 
 <script>
@@ -1385,7 +1658,7 @@
       para: "Niños: martes y jueves 18:30. Adultos: martes 19:30 y viernes 18:30.",
       prof: "Nicolás Pereira, 5.º Dan",
       valor: "A consultar por WhatsApp",
-      img: "img/karate-makiwara.jpg"
+      img: "img/karate-nico.jpg"
     },
     {
       id: "bjj", nom: "Jiu-Jitsu Brasilero", pilar: "marcial",
@@ -1554,11 +1827,12 @@
       }).sort(function (a, b) { return a.ini.localeCompare(b.ini); });
       if (!lista.length) continue;
       vistos++;
-      var h = el("div", "dia-h" + (d === hoy ? " es-hoy" : ""), esc(DIAS[d]) + (d === hoy ? " · hoy" : ""));
-      g.appendChild(h);
+      var dia = el("div", "dia");
+      dia.appendChild(el("div", "dia-h" + (d === hoy ? " es-hoy" : ""), esc(DIAS[d]) + (d === hoy ? " · hoy" : "")));
       var grupo = el("div", "dia-grupo");
       lista.forEach(function (c) { grupo.appendChild(filaClase(c)); });
-      g.appendChild(grupo);
+      dia.appendChild(grupo);
+      g.appendChild(dia);
     }
     if (!vistos) g.appendChild(el("p", "hoy-vacio", "No hay clases de esta disciplina esta semana."));
   }
@@ -1742,6 +2016,57 @@
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (b) {
     b.addEventListener("click", function () { irA(b.getAttribute("data-goto")); });
   });
+
+  /* ── Marca de la barra (escritorio) → inicio ───────────────── */
+  $("#tabs-brand").addEventListener("click", function () { irA("dojo"); });
+
+  /* ── Visor de fotos: cada [data-galeria] es una secuencia ──── */
+  (function () {
+    var lb = $("#lb"), im = $("#lb-img"), cnt = $("#lb-cnt");
+    var lista = [], idx = 0, x0 = null;
+    function mostrar() {
+      var s = lista[idx];
+      im.src = s.currentSrc || s.src;
+      im.alt = s.alt;
+      cnt.textContent = (idx + 1) + " / " + lista.length;
+    }
+    function abrir(img) {
+      lista = Array.prototype.slice.call(img.closest("[data-galeria]").querySelectorAll("img"));
+      idx = lista.indexOf(img);
+      mostrar();
+      lb.hidden = false;
+      document.body.style.overflow = "hidden";
+      $(".x", lb).focus();
+    }
+    function cerrar() {
+      lb.hidden = true;
+      im.removeAttribute("src");
+      document.body.style.overflow = "";
+    }
+    function mover(d) { idx = (idx + d + lista.length) % lista.length; mostrar(); }
+
+    document.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.tagName === "IMG" && t.closest("[data-galeria]")) abrir(t);
+    });
+    $(".x", lb).addEventListener("click", cerrar);
+    $(".ant", lb).addEventListener("click", function () { mover(-1); });
+    $(".sig", lb).addEventListener("click", function () { mover(1); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) cerrar(); });
+    document.addEventListener("keydown", function (e) {
+      if (lb.hidden) return;
+      if (e.key === "Escape") cerrar();
+      else if (e.key === "ArrowLeft") mover(-1);
+      else if (e.key === "ArrowRight") mover(1);
+    });
+    lb.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+  })();
 
   /* ── Acordeón de cinturones (cerrado por defecto) ──────────── */
   (function () {
