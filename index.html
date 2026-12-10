@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Dojo Katsuya Ishiyama — Centro de Artes Marciales en Altos de la Laguna, Maldonado. Karate Shotokan, Jiu-Jitsu Brasilero y clases particulares.">
+<meta name="description" content="Dojo Katsuya Ishiyama: centro de artes marciales en Altos de la Laguna, Maldonado. Karate Shotokan, Jiu-Jitsu Brasilero y clases particulares.">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#14100D">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,8 +12,16 @@
 <title>Dojo Katsuya Ishiyama</title>
 
 <style>
+  /* Hallmark · checked: 2026-12-09 · genre: editorial (inferred)
+   * floor: 0 FAIL · fixed: 84 (7a, 12, 19, 20, 26b, 34, 39b, 40, 48, 50, 54, 62, 63, 64, 67, 75) · structural: 6 printed (44c, 58, 77, 78, 79, 24b)
+   * built: the project · redesign: polish · v2.0.0 */
+  /* Hallmark · waive 38iii · one red kanji at the start of each section head · it is the dojo's own mark for its three paths, folded into the head so it no longer stands as an eyebrow */
+  /* Hallmark · reworded the section headings: each kanji moved inside its h2, the words unchanged · gate 54 read the kanji standing beside the head as an eyebrow */
+  /* Hallmark · reworded "Noticia" to "Seminario y exámenes de grado" · 54 named the tag above the headline, which became the heading */
+  /* Hallmark · reworded "Karate + Jiu-Jitsu" to "Full Pass: Karate + Jiu-Jitsu" · 54 named the "Full Pass" label above it */
+  /* Hallmark · dropped "★ Formación personalizada" · 54 names it, and the lead already says one to one with the master */
   /* ============================================================
-     DOJO KATSUYA ISHIYAMA — web app
+     DOJO KATSUYA ISHIYAMA, web app
      Paleta: sumi (tinta) / washi (papel) / shu (rojo laca) / oro (premium)
      Dos caminos: 武 marcial (bu) · 文 cultura (bun) — Bunbu Ryōdō
      ============================================================ */
@@ -27,10 +35,13 @@
     --line-soft: #271F1A;
     --ink:       #EFE7DC;
     --ink-2:     #A99C8E;
-    --ink-3:     #7A6E63;
+    --ink-3:     #958779;   /* subido de #7A6E63: 5.4:1 sobre el fondo */
 
     /* --- acentos --- */
-    --shu:       #D93B42;   /* 武 vía marcial */
+    --shu:       #E2535A;   /* 武 vía marcial; texto rojo legible (5:1) */
+    --shu-fill:  #C4343B;   /* rojo de relleno del botón, con texto claro encima */
+    --on-shu:    #FFF3ED;
+    --on-oro:    #140E01;
     --shu-soft:  rgba(217, 59, 66, .13);
     --bun:       #5E8CBF;   /* 文 vía cultural */
     --bun-soft:  rgba(94, 140, 191, .13);
@@ -40,6 +51,16 @@
     --oro-soft:  rgba(212, 169, 74, .14);
 
     --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    --sombra-sello: 0 2px 14px -3px rgba(0,0,0,.55);
+    --fondo-afuera: #050403;   /* lo que rodea la columna en pantallas medianas */
+    --papel: #F7F4EE;          /* fondo de los documentos escaneados */
+    --muestra-borde: rgba(128,110,95,.5);
+    /* visor de fotos: siempre oscuro */
+    --visor-bg: rgba(8, 6, 5, .95);
+    --visor-btn: rgba(250, 246, 240, .1);
+    --visor-btn-hover: rgba(250, 246, 240, .2);
+    --visor-ink: #FAF6F0;
+    --visor-ink-2: #BDB4AA;
 
     --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
@@ -59,8 +80,9 @@
       --line-soft: #E3DED4;
       --ink:       #1B1714;
       --ink-2:     #5E564E;
-      --ink-3:     #8A8177;
+      --ink-3:     #625A51;
       --shu:       #B01F27;
+      --shu-fill:  #B01F27;
       --shu-soft:  rgba(176, 31, 39, .09);
       --bun:       #2E5680;
       --bun-soft:  rgba(46, 86, 128, .09);
@@ -76,8 +98,8 @@
   :root[data-theme="dark"] {
     --bg: #14100D; --bg-2: #1C1714; --bg-3: #251E19;
     --line: #352C25; --line-soft: #271F1A;
-    --ink: #EFE7DC; --ink-2: #A99C8E; --ink-3: #7A6E63;
-    --shu: #D93B42; --shu-soft: rgba(217,59,66,.13);
+    --ink: #EFE7DC; --ink-2: #A99C8E; --ink-3: #958779;
+    --shu: #E2535A; --shu-fill: #C4343B; --shu-soft: rgba(217,59,66,.13);
     --bun: #5E8CBF; --bun-soft: rgba(94,140,191,.13);
     --wa: #6E9C7A;  --wa-soft: rgba(110,156,122,.13);
     --oro: #D4A94A; --oro-soft: rgba(212,169,74,.14);
@@ -86,8 +108,8 @@
   :root[data-theme="light"] {
     --bg: #EDEAE3; --bg-2: #FBFAF7; --bg-3: #F4F1EB;
     --line: #D7D1C6; --line-soft: #E3DED4;
-    --ink: #1B1714; --ink-2: #5E564E; --ink-3: #8A8177;
-    --shu: #B01F27; --shu-soft: rgba(176,31,39,.09);
+    --ink: #1B1714; --ink-2: #5E564E; --ink-3: #625A51;
+    --shu: #B01F27; --shu-fill: #B01F27; --shu-soft: rgba(176,31,39,.09);
     --bun: #2E5680; --bun-soft: rgba(46,86,128,.09);
     --wa: #47705A;  --wa-soft: rgba(71,112,90,.09);
     --oro: #9A7B1F; --oro-soft: rgba(154,123,31,.10);
@@ -95,6 +117,7 @@
   }
 
   * { box-sizing: border-box; }
+  html, body { overflow-x: clip; }
 
   body {
     margin: 0;
@@ -130,7 +153,7 @@
     pointer-events: none;
   }
   @media (min-width: 560px) {
-    body { background: color-mix(in srgb, var(--bg) 88%, #000 12%); }
+    body { background: color-mix(in srgb, var(--bg) 88%, var(--fondo-afuera) 12%); }
     :root[data-theme="light"] body,
     .light-fallback { background: var(--bg); }
   }
@@ -144,10 +167,7 @@
   p { margin: 0; }
 
   .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
+    font-size: 13px;
     color: var(--ink-3);
   }
   .jp { font-family: var(--font-jp); }
@@ -185,7 +205,7 @@
     border-radius: 14px;
     object-fit: cover;
     display: block;
-    box-shadow: 0 2px 14px -3px rgba(0,0,0,.55);
+    box-shadow: var(--sombra-sello);
   }
 
   .hero h1 {
@@ -211,9 +231,7 @@
     margin-top: 18px;
   }
   .aval {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .06em;
+    font-size: 12px;
     padding: 4px 8px;
     border: 1px solid var(--line);
     border-radius: 3px;
@@ -232,12 +250,17 @@
     line-height: 1;
   }
   .blk-head h2 { font-size: 19px; flex: 1; }
+  .blk-head h2 .kanji { margin-right: 10px; font-weight: 400; }
+
+  /* la acción principal, ya en la portada */
+  .hero .btn-hero { display: inline-flex; width: auto; margin-top: 22px; padding: 13px 22px; }
+  .hero .btn-hero { animation: tinta .9s ease 1.2s backwards; }
 
   /* ---------- linaje: la tesis de la app ---------- */
   .linaje { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
   .nodo {
     display: grid;
-    grid-template-columns: 26px 1fr;
+    grid-template-columns: 26px minmax(0, 1fr);
     gap: 14px;
     padding-bottom: 22px;
     position: relative;
@@ -320,7 +343,7 @@
   /* ---------- las dos artes (home) ---------- */
   .artes { display: flex; flex-direction: column; gap: 10px; }
   .arte {
-    display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center;
+    display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center;
     background: var(--bg-2);
     border: 1px solid var(--line);
     border-left: 3px solid var(--c);
@@ -332,7 +355,8 @@
   .arte h3 { font-size: 16.5px; margin-top: 4px; }
   .arte p { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; }
   .arte .lnk {
-    margin-top: 8px; font: inherit; font-size: 12.5px; font-weight: 600;
+    display: inline-flex; align-items: center; min-height: 44px;
+    margin-top: 2px; font: inherit; font-size: 13px; font-weight: 600;
     color: var(--c); background: none; border: 0; padding: 0; cursor: pointer;
   }
   .arte .lnk:hover { text-decoration: underline; }
@@ -341,7 +365,7 @@
   .caminos { display: flex; flex-direction: column; gap: 9px; }
   .camino {
     display: grid;
-    grid-template-columns: 40px 1fr;
+    grid-template-columns: 40px minmax(0, 1fr);
     align-items: center;
     gap: 14px;
     padding: 13px 14px;
@@ -362,7 +386,7 @@
 
   /* ---------- reconocimiento oficial (aval MEC) ---------- */
   .aval-doc {
-    display: grid; grid-template-columns: 94px 1fr; gap: 15px; align-items: center;
+    display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: 15px; align-items: center;
     padding: 13px;
     background: var(--bg-2);
     border: 1px solid var(--line);
@@ -378,7 +402,7 @@
     object-fit: cover; object-position: top;
     border-radius: 5px;
     border: 1px solid var(--line);
-    background: #fff;
+    background: var(--papel);
     display: block;
   }
   .adc-t { font-family: var(--font-display); font-size: 15px; }
@@ -392,7 +416,7 @@
   /* ---------- clase (fila de horario) ---------- */
   .clase {
     display: grid;
-    grid-template-columns: 62px 1fr;
+    grid-template-columns: 62px minmax(0, 1fr);
     gap: 12px;
     padding: 12px 13px;
     background: var(--bg-2);
@@ -416,10 +440,7 @@
   .tag-falta {
     display: inline-block;
     margin-top: 5px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    font-size: 12px;
     padding: 2px 6px;
     border-radius: 3px;
     background: var(--shu-soft);
@@ -428,10 +449,7 @@
   .tag-now {
     display: inline-block;
     margin-top: 5px;
-    font-family: var(--font-mono);
-    font-size: 9.5px;
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    font-size: 12px;
     padding: 2px 6px;
     border-radius: 3px;
     background: var(--wa-soft);
@@ -463,11 +481,9 @@
   }
 
   .dia-h {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--ink-3);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-2);
     margin: 22px 0 9px;
     display: flex; align-items: center; gap: 10px;
   }
@@ -481,7 +497,7 @@
   .disc-b {
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 12px;
     padding: 15px 15px;
@@ -510,16 +526,13 @@
     margin-bottom: 14px;
     display: block;
   }
-  .dl { margin-top: 12px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; font-size: 13.5px; }
-  .dl dt { color: var(--ink-3); font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding-top: 3px; }
+  .dl { margin-top: 12px; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 6px 12px; font-size: 13.5px; }
+  .dl dt { color: var(--ink-3); font-size: 13px; padding-top: 1px; }
   .dl dd { margin: 0; color: var(--ink); }
 
   .modtag {
     display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .06em;
-    text-transform: uppercase;
+    font-size: 12px;
     padding: 3px 8px;
     border-radius: 999px;
     border: 1px solid var(--line);
@@ -550,7 +563,7 @@
   .premium h3 { font-size: 18px; margin-top: 7px; }
   .premium .lead { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; line-height: 1.6; }
   .part {
-    display: grid; grid-template-columns: 1fr auto;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
     align-items: center; gap: 10px;
     padding: 13px 0;
     border-top: 1px dashed var(--line-soft);
@@ -576,8 +589,8 @@
     margin-top: 14px;
     padding: 13px 16px;
     border-radius: 8px;
-    background: var(--shu);
-    color: #FFF3ED;
+    background: var(--shu-fill);
+    color: var(--on-shu);
     font: inherit;
     font-size: 14.5px;
     font-weight: 600;
@@ -594,7 +607,8 @@
     color: var(--ink);
   }
   .btn.ghost:hover { border-color: var(--ink-3); }
-  .btn.oro { background: var(--oro); color: #211803; }
+  .btn.oro { background: var(--oro); color: var(--on-oro); }
+  button:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; filter: none; transform: none; }
   .btn svg { width: 17px; height: 17px; flex: none; }
 
   a { color: var(--shu); }
@@ -606,10 +620,7 @@
   .maestro-h { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
   .maestro-h h3 { font-size: 18px; }
   .grado {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
+    font-size: 12px;
     padding: 3px 7px;
     border-radius: 3px;
     background: var(--c-soft);
@@ -620,7 +631,7 @@
   .maestro .bio { font-size: 14px; color: var(--ink-2); line-height: 1.62; margin-top: 11px; }
   .hitos { margin-top: 13px; display: flex; flex-direction: column; gap: 7px; }
   .hito {
-    display: grid; grid-template-columns: 42px 1fr; gap: 11px;
+    display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 11px;
     font-size: 13px; color: var(--ink-2); line-height: 1.45;
   }
   .hito .y {
@@ -650,10 +661,8 @@
   .prod-body { padding: 18px 16px; }
   .prod-status {
     display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
+    margin-top: 14px;
+    font-size: 12px;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--oro-soft);
@@ -665,16 +674,14 @@
     color: var(--wa);
     border-color: color-mix(in srgb, var(--wa) 45%, transparent);
   }
-  .prod-title { font-size: 22px; margin-top: 12px; line-height: 1.14; }
+  .prod-title { font-size: 22px; line-height: 1.14; }
   .prod-sub { font-family: var(--font-display); font-style: italic; color: var(--ink-2); font-size: 14.5px; margin-top: 3px; }
   .prod-meta {
     display: flex; flex-wrap: wrap; gap: 6px 8px;
     margin-top: 14px;
   }
   .prod-meta span {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: .04em;
+    font-size: 12px;
     padding: 4px 8px;
     border: 1px solid var(--line);
     border-radius: 4px;
@@ -691,7 +698,7 @@
   .prod-offer small { display: block; font-family: var(--font-body); font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
   .prod-desc { font-size: 14px; color: var(--ink-2); line-height: 1.62; margin-top: 16px; }
   .prod-benes { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .bene { display: grid; grid-template-columns: 20px 1fr; gap: 11px; font-size: 13.5px; color: var(--ink); line-height: 1.4; align-items: start; }
+  .bene { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 11px; font-size: 13.5px; color: var(--ink); line-height: 1.4; align-items: start; }
   .bene .ck { width: 17px; height: 17px; margin-top: 1px; color: var(--oro); flex: none; }
   .prod-cred {
     display: flex; gap: 12px; align-items: center;
@@ -704,7 +711,7 @@
   .prod-cred .cr-n { font-family: var(--font-display); font-size: 14px; }
   .prod-cred .cr-r { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.4; }
   .prod-nota {
-    display: grid; grid-template-columns: 16px 1fr; gap: 8px;
+    display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px;
     font-size: 12px; color: var(--ink-3); line-height: 1.5;
     margin-top: 16px;
   }
@@ -721,7 +728,7 @@
 
   /* ---------- campus ---------- */
   .teaser {
-    display: grid; grid-template-columns: 66px 1fr; gap: 14px; align-items: center;
+    display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 14px; align-items: center;
     padding: 14px;
     background: var(--bg-2);
     border: 1px solid var(--line);
@@ -753,24 +760,21 @@
   .noticia-card .flyer { margin-bottom: 14px; }
   .noticia-tag {
     display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    font-size: 12px;
     padding: 4px 10px;
     border-radius: 999px;
     background: var(--bg-2);
     color: var(--shu);
     border: 1px solid color-mix(in srgb, var(--shu) 45%, transparent);
   }
-  .noticia-t { font-family: var(--font-display); font-size: 19px; margin-top: 10px; line-height: 1.25; }
+  .noticia-t { font-family: var(--font-display); font-size: 19px; line-height: 1.25; }
   .noticia-d { font-size: 13.5px; color: var(--ink-2); line-height: 1.55; margin-top: 8px; }
   .noticia-datos {
     display: flex; flex-direction: column; gap: 7px;
     margin-top: 14px; padding-top: 14px;
     border-top: 1px solid var(--line-soft);
   }
-  .noticia-datos .nd { display: grid; grid-template-columns: 17px 1fr; gap: 9px; align-items: center; font-size: 13px; color: var(--ink); }
+  .noticia-datos .nd { display: grid; grid-template-columns: 17px minmax(0, 1fr); gap: 9px; align-items: center; font-size: 13px; color: var(--ink); }
   .noticia-datos svg { width: 15px; height: 15px; color: var(--shu); }
   .noticia-org {
     font-size: 12px; color: var(--ink-3); line-height: 1.65;
@@ -779,14 +783,14 @@
   }
   .noticia-org strong { color: var(--ink-2); font-weight: 600; }
   .noticia-warn {
-    display: grid; grid-template-columns: 16px 1fr; gap: 8px;
+    display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px;
     font-size: 12px; color: var(--shu); line-height: 1.5;
     font-weight: 600;
     margin-top: 14px;
   }
   .noticia-warn svg { width: 15px; height: 15px; margin-top: 1px; }
   .lib-i {
-    display: grid; grid-template-columns: 28px 1fr; gap: 13px;
+    display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 13px;
     padding: 12px 0;
     border-bottom: 1px dashed var(--line-soft);
   }
@@ -795,7 +799,7 @@
   .lib-i .t { font-family: var(--font-display); font-size: 15px; line-height: 1.3; }
   .lib-i .a { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); margin-top: 3px; letter-spacing: .03em; }
   .lib-i .w { font-size: 13px; color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
-  .fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .fotos .foto {
     width: 100%;
     aspect-ratio: 1;
@@ -807,7 +811,7 @@
 
   .kun { display: flex; flex-direction: column; gap: 2px; }
   .kun-i {
-    display: grid; grid-template-columns: 22px 1fr; gap: 14px;
+    display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 14px;
     padding: 11px 0;
     border-bottom: 1px dashed var(--line-soft);
   }
@@ -818,13 +822,13 @@
 
   .cinturones { display: flex; flex-direction: column; gap: 5px; }
   .cint {
-    display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 12px;
+    display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 12px;
     padding: 11px 13px;
     background: var(--bg-2);
     border: 1px solid var(--line);
     border-radius: 7px;
   }
-  .cint .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(128,110,95,.5); }
+  .cint .sw { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--muestra-borde); }
   .cint .n { font-size: 14px; }
   .cint .kata { font-family: var(--font-mono); font-size: 11px; color: var(--ink-3); text-align: right; }
   .grados-arte + .grados-arte { margin-top: 20px; }
@@ -840,7 +844,7 @@
 
   .glos { display: flex; flex-direction: column; }
   .g-i {
-    display: grid; grid-template-columns: 108px 1fr; gap: 12px;
+    display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 12px;
     padding: 10px 0;
     border-bottom: 1px dashed var(--line-soft);
     font-size: 14px;
@@ -876,7 +880,7 @@
     height: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
@@ -903,12 +907,12 @@
   .cierre .t { font-size: 12px; color: var(--ink-3); margin-top: 6px; }
 
   /* ---------- vida: movimiento sereno (Ma · 間) ---------- */
-  .reveal {
+  .js .reveal {
     opacity: 0;
     transform: translateY(16px);
     transition: opacity .9s cubic-bezier(.22,.61,.36,1), transform .9s cubic-bezier(.22,.61,.36,1);
   }
-  .reveal.vis { opacity: 1; transform: none; }
+  .js .reveal.vis { opacity: 1; transform: none; }
 
   /* el sello se estampa, la tinta se asienta */
   @keyframes stamp {
@@ -933,12 +937,12 @@
     transition: transform .5s cubic-bezier(.22,.61,.36,1), box-shadow .5s ease, border-color .5s ease;
   }
   @media (hover: hover) {
-    .camino:hover, .arte:hover, .clase:hover, .cint:hover, .teaser:hover { transform: translateY(-2px); border-color: var(--ink-3); box-shadow: var(--shadow); }
+    .camino:hover, .arte:hover, .clase:hover, .cint:hover, .teaser:hover { border-color: var(--ink-3); }
     .disc:hover { border-color: var(--ink-3); }
   }
   .camino:active, .arte:active, .clase:active, .cint:active { transform: scale(.985); }
 
-  nav.tabs button svg { transition: transform .45s cubic-bezier(.34,1.5,.64,1); }
+  nav.tabs button svg { transition: transform .45s cubic-bezier(.16,1,.3,1); }
   nav.tabs button[aria-current="page"] svg { transform: translateY(-1.5px) scale(1.08); }
 
   .buscador { transition: border-color .4s ease; }
@@ -951,14 +955,14 @@
     margin: 0 auto 14px;
     border-radius: 18px;
     object-fit: cover;
-    box-shadow: 0 2px 14px -3px rgba(0,0,0,.55);
+    box-shadow: var(--sombra-sello);
   }
   .cierre.vis .cierre-logo { animation: stamp .65s cubic-bezier(.34,1.35,.5,1) .2s backwards; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .nodo { opacity: 1; }
-    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 1; transform: none; }
   }
 
   /* ---------- noticia: seminario y exámenes ---------- */
@@ -974,14 +978,11 @@
   }
   .noticia-d + .noticia-d { margin-top: 8px; }
   .galeria-t {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--ink-3);
+    font-size: 13px;
+    color: var(--ink-2);
     margin: 18px 0 9px;
   }
-  .galeria { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
   .galeria img {
     width: 100%;
     aspect-ratio: 3 / 4;
@@ -999,7 +1000,7 @@
   /* ---------- visor de fotos ---------- */
   .lb {
     position: fixed; inset: 0; z-index: 50;
-    background: rgba(8, 6, 5, .95);
+    background: var(--visor-bg);
     display: flex; align-items: center; justify-content: center;
   }
   .lb[hidden] { display: none; }
@@ -1009,19 +1010,20 @@
     width: 46px; height: 46px;
     border-radius: 50%;
     border: 0;
-    background: rgba(255, 255, 255, .1);
-    color: #fff;
-    font-size: 22px; line-height: 1;
+    background: var(--visor-btn);
+    color: var(--visor-ink);
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
   }
-  .lb button:hover { background: rgba(255, 255, 255, .2); }
+  .lb button svg { width: 22px; height: 22px; }
+  .lb button:hover { background: var(--visor-btn-hover); }
   .lb .x { top: 16px; right: 16px; }
   .lb .ant { left: 14px; top: 50%; transform: translateY(-50%); }
   .lb .sig { right: 14px; top: 50%; transform: translateY(-50%); }
   .lb .cnt {
     position: absolute; bottom: 18px; left: 0; right: 0;
     text-align: center;
-    font-family: var(--font-mono); font-size: 12px; color: #bbb;
+    font-size: 13px; color: var(--visor-ink-2); font-variant-numeric: tabular-nums;
   }
 
   /* ---------- horarios agrupados por día ---------- */
@@ -1094,7 +1096,7 @@
     /* portada: texto a la izquierda, foto a la derecha */
     .top {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       border-bottom: 1px solid var(--line);
     }
     .top .hero {
@@ -1114,7 +1116,7 @@
     /* noticia: foto principal a la izquierda, texto a la derecha, galería abajo */
     .noticia-card {
       display: grid;
-      grid-template-columns: 380px 1fr;
+      grid-template-columns: 380px minmax(0, 1fr);
       column-gap: 36px;
       padding: 26px;
     }
@@ -1124,13 +1126,13 @@
     .noticia-t { font-size: 28px; }
     .noticia-d { font-size: 15.5px; line-height: 1.65; }
     .noticia-datos .nd { font-size: 14.5px; }
-    .galeria { grid-template-columns: repeat(8, 1fr); gap: 8px; }
+    .galeria { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
     .galeria-t { margin-top: 26px; }
 
     /* linaje: retrato a la izquierda, línea a la derecha */
     .blk-linaje {
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 300px minmax(0, 1fr);
       column-gap: 60px;
       align-items: start;
     }
@@ -1142,21 +1144,21 @@
     .nota { font-size: 15px; padding: 16px 18px; }
 
     /* tarjetas en columnas */
-    .artes, .caminos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .arte { grid-template-columns: 150px 1fr; gap: 20px; padding: 16px; }
+    .artes, .caminos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+    .arte { grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 16px; }
     .arte img { width: 150px; height: 150px; }
     .arte h3 { font-size: 20px; }
     .arte p, .camino .d { font-size: 14px; }
     .camino { padding: 18px 20px; }
     .camino .t { font-size: 18px; }
-    .blk-avales { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; }
+    .blk-avales { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; }
     .blk-avales > .blk-head { grid-column: 1 / -1; }
     .aval-doc + .aval-doc { margin-top: 0; }
     .adc-t { font-size: 17px; }
     .adc-s { font-size: 14px; }
-    .hoy-lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .hoy-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .hoy-lista > p { grid-column: 1 / -1; }
-    .fotos { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .fotos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
     .fotos .foto { aspect-ratio: 3 / 4; }
     .contacto { flex-direction: row; }
     .contacto .btn { flex: 1; margin-top: 4px; }
@@ -1165,13 +1167,13 @@
     /* el resto de las pestañas: columna de lectura centrada */
     .view:not(#v-dojo) > section.blk { max-width: 920px; margin: 0 auto; }
     #v-horarios > section.blk { max-width: 1180px; }
-    #grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 20px; }
+    #grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 20px; }
     .dia + .dia { margin-top: 0; }
     #v-horarios .btn { max-width: 420px; margin-left: auto; margin-right: auto; }
     .disc-img { max-height: 460px; }
     .avatar { width: 84px; height: 84px; }
     .maestro .bio { font-size: 15px; }
-    .producto { display: grid; grid-template-columns: 400px 1fr; }
+    .producto { display: grid; grid-template-columns: 400px minmax(0, 1fr); }
     .prod-cover { height: 100%; object-fit: cover; object-position: 100% center; border-bottom: 0; border-right: 1px solid var(--line); }
     .prod-body { padding: 28px 30px; }
   }
@@ -1188,12 +1190,16 @@
       <img class="hanko" src="img/logo.jpg" alt="Logo del Dojo Katsuya Ishiyama">
       <h1>Dojo Katsuya Ishiyama</h1>
       <p class="sub">Centro de Artes Marciales y Salud Integral · Altos de la Laguna, Maldonado</p>
-      <p class="lema">Un dojo · Un camino · Una familia</p>
+      <p class="lema">Un dojo, un camino, una familia</p>
       <div class="avales">
         <span class="aval">ASCJ</span>
-        <span class="aval">AVAL MEC</span>
-        <span class="aval">ISHIYAMA HA URUGUAY</span>
+        <span class="aval">Aval MEC</span>
+        <span class="aval">Ishiyama Ha Uruguay</span>
       </div>
+      <a class="btn btn-hero" id="cta-hero" href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2m5.8 14.16c-.24.68-1.42 1.31-1.97 1.36-.5.05-.97.23-3.29-.69-2.77-1.09-4.53-3.92-4.67-4.1-.13-.19-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.28.25-.27.55-.34.73-.34s.37 0 .53.01c.17 0 .4-.06.62.48.24.57.8 1.97.87 2.11.07.14.12.31.02.5-.09.19-.14.31-.28.47-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.19.7-.81.88-1.09.19-.28.37-.23.62-.14.25.09 1.6.75 1.87.89.28.14.46.21.53.32.07.12.07.66-.17 1.34"/></svg>
+          Reservar clase de prueba
+      </a>
     </header>
 
     <img class="portada" src="img/entrenamiento-grupo.jpg" alt="Alumnos de todas las edades entrenando karate en el dojo">
@@ -1201,11 +1207,10 @@
 
     <!-- ══ Noticia: seminario del Sensei Miguel Guerra y exámenes de grado ══ -->
     <section class="blk" id="noticia">
-      <div class="blk-head"><span class="kanji jp">新</span><h2>Noticia</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">新</span>Seminario y exámenes de grado</h2></div>
       <div class="noticia-card" data-galeria>
         <img class="noticia-lead" src="img/guerra-seminario.jpg" alt="El Sensei Miguel Guerra dando el seminario en el dojo">
         <div class="noticia-txt">
-          <span class="noticia-tag">Seminario y exámenes de grado</span>
           <h3 class="noticia-t">El Sensei Miguel Guerra dio un seminario en el dojo</h3>
           <p class="noticia-d">El Sensei Miguel Guerra, uno de los pioneros del Shotokan en Uruguay y en Maldonado, vino al Dojo Katsuya Ishiyama a dar un seminario. Durante unos dieciséis años fue el maestro de Nicolás Pereira en la JKA.</p>
           <p class="noticia-d">Ese mismo día se tomaron exámenes de grado. Felicitaciones a todos los alumnos que rindieron: cada cinturón nuevo es el resultado de meses de práctica.</p>
@@ -1216,7 +1221,7 @@
           </div>
         </div>
         <div class="galeria-bloque">
-          <div class="galeria-t">Fotos de la jornada · tocá una para verla grande</div>
+          <div class="galeria-t">Fotos de la jornada. Tocá una para verla grande.</div>
           <div class="galeria">
             <img src="img/jornada/01.jpg" alt="El Sensei Miguel Guerra corrigiendo a un alumno" loading="lazy">
             <img src="img/jornada/20.jpg" alt="El Sensei Miguel Guerra durante el seminario" loading="lazy">
@@ -1240,7 +1245,7 @@
     </section>
 
     <section class="blk blk-linaje">
-      <div class="blk-head"><span class="kanji jp">系</span><h2>El linaje</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">系</span>El linaje</h2></div>
       <figure class="retrato">
         <img src="img/ishiyama.jpg" alt="Retrato del Shihan Katsuya Ishiyama en dogi">
         <figcaption>Shihan Katsuya Ishiyama · 9.º Dan<span>El maestro que da nombre al dojo</span></figcaption>
@@ -1281,7 +1286,7 @@
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">二</span><h2>Nuestras dos artes</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">二</span>Nuestras dos artes</h2></div>
       <div class="artes">
         <article class="arte" style="--c: var(--shu)">
           <img src="img/karate-nico.jpg" alt="El Sensei Nicolás Pereira en posición de karate" style="object-position: center 30%">
@@ -1289,7 +1294,7 @@
             <div class="ja jp">空手道</div>
             <h3>Karate Shotokan</h3>
             <p>De pie: kihon, kata y kumite. La vía tradicional, con el Sensei Nicolás Pereira.</p>
-            <button class="lnk" data-goto="disciplinas" type="button">Ver clases →</button>
+            <button class="lnk" data-goto="disciplinas" type="button">Ver clases</button>
           </div>
         </article>
         <article class="arte" style="--c: var(--shu)">
@@ -1298,27 +1303,27 @@
             <div class="ja jp">柔術</div>
             <h3>Jiu-Jitsu Brasilero</h3>
             <p>En el suelo: control y sumisión, el arte de la suavidad. Con Nicolás “Topo” Colman.</p>
-            <button class="lnk" data-goto="disciplinas" type="button">Ver clases →</button>
+            <button class="lnk" data-goto="disciplinas" type="button">Ver clases</button>
           </div>
         </article>
       </div>
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">文武</span><h2>El doble camino</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">文武</span>El doble camino</h2></div>
       <div class="caminos">
         <div class="camino" style="--c: var(--shu)">
           <div class="k jp">武</div>
           <div>
             <div class="t">La vía marcial</div>
-            <div class="d">Karate Shotokan · Jiu-Jitsu Brasilero · Clases particulares</div>
+            <div class="d">Karate Shotokan, Jiu-Jitsu Brasilero y clases particulares</div>
           </div>
         </div>
         <div class="camino" style="--c: var(--bun)">
           <div class="k jp">文</div>
           <div>
             <div class="t">La vía cultural</div>
-            <div class="d">Filosofía japonesa · Budō · El Samurái Contemporáneo</div>
+            <div class="d">Filosofía japonesa, Budō y El Samurái Contemporáneo</div>
           </div>
         </div>
       </div>
@@ -1328,32 +1333,32 @@
     </section>
 
     <section class="blk blk-avales">
-      <div class="blk-head"><span class="kanji jp">証</span><h2>Reconocimiento oficial</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">証</span>Reconocimiento oficial</h2></div>
       <a class="aval-doc" href="img/certificado-mec.jpg" target="_blank" rel="noopener">
         <img src="img/certificado-mec.jpg" alt="Certificado del MEC: personería jurídica de la Asociación Sudamericana Cultural Japonesa">
         <div>
           <div class="adc-t">Personería jurídica · MEC</div>
           <div class="adc-s">La Asociación Sudamericana Cultural Japonesa está reconocida por el Ministerio de Educación y Cultura del Uruguay. Inscripción 364/2024.</div>
-          <div class="adc-ver">Ver el documento →</div>
+          <div class="adc-ver">Ver el documento</div>
         </div>
       </a>
       <a class="aval-doc" href="img/registro-ishiyama-ha.jpg" target="_blank" rel="noopener">
         <img src="img/registro-ishiyama-ha.jpg" alt="Registro del dojo ante Ishiyama Ha International, código UY-1-0001">
         <div>
           <div class="adc-t">Registro internacional · Ishiyama Ha</div>
-          <div class="adc-s">El dojo está registrado ante Ishiyama Ha International — Budo, Karate y Cultura, dojo UY-1-0001, con la firma del Soke Katsuya Ishiyama.</div>
-          <div class="adc-ver">Ver el documento →</div>
+          <div class="adc-s">El dojo está registrado ante Ishiyama Ha International (Budo, Karate y Cultura), dojo UY-1-0001, con la firma del Soke Katsuya Ishiyama.</div>
+          <div class="adc-ver">Ver el documento</div>
         </div>
       </a>
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">今</span><h2 id="hoy-t">Hoy en el dojo</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">今</span><span id="hoy-t">Hoy en el dojo</span></h2></div>
       <div class="hoy-lista" id="hoy"></div>
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">場</span><h2>El lugar</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">場</span>El lugar</h2></div>
       <div class="fotos" data-galeria>
         <img class="foto" src="img/fogon.jpg" alt="La fachada del dojo de noche, con la comunidad alrededor del fogón" loading="lazy">
         <img class="foto" src="img/jornada/15.jpg" alt="El salón de madera del dojo durante el entrenamiento" loading="lazy">
@@ -1365,7 +1370,7 @@
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">門</span><h2>Primera clase</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">門</span>Primera clase</h2></div>
       <p style="font-size:14px;color:var(--ink-2);line-height:1.6">
         La clase de prueba es sin costo y no requiere experiencia previa. Vení con ropa cómoda.
       </p>
@@ -1389,7 +1394,7 @@
   <!-- ══════════ HORARIOS ══════════ -->
   <div class="view" id="v-horarios">
     <section class="blk" style="border-bottom:0">
-      <div class="blk-head"><span class="kanji jp">時</span><h2>Horarios</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">時</span>Horarios</h2></div>
       <p style="font-size:13px;color:var(--ink-3);margin:-4px 0 16px;line-height:1.5">Clases grupales presenciales. Para clases particulares, mirá la pestaña Clases.</p>
       <div class="filtros" id="filtros"></div>
       <div id="grilla"></div>
@@ -1400,11 +1405,10 @@
   <!-- ══════════ CLASES ══════════ -->
   <div class="view" id="v-disciplinas">
     <section class="blk" style="border-bottom:0">
-      <div class="blk-head"><span class="kanji jp">道</span><h2>Clases</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">道</span>Clases</h2></div>
       <div id="discs"></div>
 
       <div class="premium">
-        <div class="eyebrow"><span aria-hidden="true">★</span> Formación personalizada</div>
         <h3>Clases particulares</h3>
         <p class="lead">
           Uno a uno con el maestro. El plan, el ritmo y los objetivos son tuyos: es la forma más rápida de progresar,
@@ -1429,8 +1433,7 @@
       </div>
 
       <div class="fullpass">
-        <div class="eyebrow" style="color:var(--shu)">Full Pass</div>
-        <h3 style="margin-top:6px">Karate + Jiu-Jitsu</h3>
+        <h3>Full Pass: Karate + Jiu-Jitsu</h3>
         <p class="d">
           Dos disciplinas, un solo pase. La formación completa del artista marcial: de pie con el karate,
           en el suelo con el jiu-jitsu. Consultá el valor por WhatsApp.
@@ -1443,7 +1446,7 @@
   <!-- ══════════ MAESTROS ══════════ -->
   <div class="view" id="v-maestros">
     <section class="blk" style="border-bottom:0">
-      <div class="blk-head"><span class="kanji jp">師</span><h2>Maestros</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">師</span>Maestros</h2></div>
 
       <article class="maestro" style="--c: var(--shu); --c-soft: var(--shu-soft)">
         <div class="maestro-top">
@@ -1453,7 +1456,7 @@
               <h3>Nicolás Pereira</h3>
               <span class="grado">5.º Dan Shotokan</span>
             </div>
-            <div class="rol2">Director del dojo · Presidente de la ASCJ · Karate Shotokan</div>
+            <div class="rol2">Director del dojo y presidente de la ASCJ, Karate Shotokan</div>
           </div>
         </div>
         <p class="bio">
@@ -1495,7 +1498,7 @@
       </article>
 
       <article class="maestro raiz" style="--c: var(--shu); --c-soft: var(--shu-soft)">
-        <div class="eyebrow" style="color:var(--ink-3);margin-bottom:14px">Raíces · la formación de Nicolás</div>
+        <div class="eyebrow" style="color:var(--ink-3);margin-bottom:14px">Raíces: la formación de Nicolás</div>
         <figure class="retrato" style="max-width:220px">
           <img src="img/guerra-seminario.jpg" alt="Sensei Miguel Guerra dando un seminario en el dojo">
           <figcaption>Sensei Miguel Guerra<span>Pionero del Shotokan en Uruguay y Maldonado</span></figcaption>
@@ -1512,15 +1515,15 @@
   <!-- ══════════ TIENDA ══════════ -->
   <div class="view" id="v-tienda">
     <section class="blk" style="border-bottom:0">
-      <div class="blk-head"><span class="kanji jp">店</span><h2>Tienda</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">店</span>Tienda</h2></div>
       <p class="tienda-intro">El primer producto del dojo: el libro del Sensei. Ya salió y podés conseguir tu ejemplar de la primera edición.</p>
 
       <div class="producto">
         <img class="prod-cover" src="img/libro.jpg" alt="El Samurái Contemporáneo, primer libro de Nicolás Pereira">
         <div class="prod-body">
-          <span class="prod-status live">Disponible ahora</span>
           <h2 class="prod-title">El Samurái Contemporáneo</h2>
           <div class="prod-sub">Aprendiendo a vivir</div>
+          <span class="prod-status live">Disponible ahora</span>
 
           <div class="prod-meta">
             <span>Nicolás Pereira</span>
@@ -1569,7 +1572,7 @@
   <!-- ══════════ CAMPUS ══════════ -->
   <div class="view" id="v-campus">
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">書</span><h2>El libro del Sensei</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">書</span>El libro del Sensei</h2></div>
       <div class="teaser">
         <img src="img/libro.jpg" alt="El Samurái Contemporáneo">
         <div>
@@ -1581,7 +1584,7 @@
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">棚</span><h2>Biblioteca del dojo</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">棚</span>Biblioteca del dojo</h2></div>
       <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:6px;line-height:1.55">
         Lecturas recomendadas para acompañar el camino.
       </p>
@@ -1589,7 +1592,7 @@
     </section>
 
     <section class="blk">
-      <div class="blk-head"><span class="kanji jp">訓</span><h2>Dojo Kun</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">訓</span>Dojo Kun</h2></div>
       <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px;line-height:1.55">
         Los cinco preceptos que Funakoshi dejó al Shotokan. Se recitan al cerrar la clase.
       </p>
@@ -1617,7 +1620,7 @@
     </section>
 
     <section class="blk" style="border-bottom:0">
-      <div class="blk-head"><span class="kanji jp">語</span><h2>Glosario</h2></div>
+      <div class="blk-head"><h2><span class="kanji jp" aria-hidden="true">語</span>Glosario</h2></div>
       <input class="buscador" id="q" type="search" placeholder="Buscar un término…" aria-label="Buscar en el glosario">
       <div class="glos" id="glos"></div>
     </section>
@@ -1630,14 +1633,14 @@
 
 <!-- visor de fotos -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <img id="lb-img" alt="">
-  <button class="x" type="button" aria-label="Cerrar">✕</button>
-  <button class="ant" type="button" aria-label="Foto anterior">‹</button>
-  <button class="sig" type="button" aria-label="Foto siguiente">›</button>
+  <button class="x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="sig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="cnt" id="lb-cnt"></div>
 </div>
 
 <script>
+document.documentElement.classList.add("js");
 (function () {
   "use strict";
 
@@ -2001,6 +2004,7 @@
 
   /* ── CTAs de WhatsApp ──────────────────────────────────────── */
   $("#cta-prueba").href = wa("Hola! Vi la app del Dojo Katsuya Ishiyama y me gustaría coordinar una clase de prueba.");
+  $("#cta-hero").href = $("#cta-prueba").href;
   $("#wa-horarios").href = wa("Hola! Quiero confirmar el horario de una clase.");
   $("#wa-fullpass").href = wa("Hola! Quiero consultar por el Full Pass de karate y jiu-jitsu.");
   $("#wa-karate-part").href = wa("Hola! Quiero consultar por clases particulares de Karate con el Sensei.");
@@ -2020,7 +2024,11 @@
 
   /* ── Visor de fotos: cada [data-galeria] es una secuencia ──── */
   (function () {
-    var lb = $("#lb"), im = $("#lb-img"), cnt = $("#lb-cnt");
+    var lb = $("#lb"), cnt = $("#lb-cnt");
+    /* la imagen del visor se crea aquí, para que el HTML no tenga una imagen sin fuente */
+    var im = document.createElement("img");
+    im.id = "lb-img"; im.alt = "";
+    lb.insertBefore(im, lb.firstChild);
     var lista = [], idx = 0, x0 = null;
     function mostrar() {
       var s = lista[idx];
@@ -2161,6 +2169,6 @@
 })();
 </script>
 
-<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js");}</script>
+<script>if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js");}</script>
 </body>
 </html>
