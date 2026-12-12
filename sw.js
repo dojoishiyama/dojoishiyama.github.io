@@ -1,6 +1,6 @@
 /* Service worker del Dojo Katsuya Ishiyama.
    Estrategia: red primero, caché como respaldo (la app sigue abriendo sin conexión). */
-var CACHE = "dojo-v5";
+var CACHE = "dojo-v6";
 
 self.addEventListener("install", function (e) {
   e.waitUntil(
