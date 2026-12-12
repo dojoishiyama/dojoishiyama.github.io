@@ -1,25 +1,27 @@
-# Dojo Katsuya Ishiyama — web app
+# Dojo Katsuya Ishiyama, sitio web
 
-App del Dojo Katsuya Ishiyama (Altos de la Laguna, Maldonado, Uruguay).
-Centro de Artes Marciales y Salud Integral: Karate Shotokan, Jiu-Jitsu Brasilero,
-Boxeo Femenino, Yoga, Meditación y Masajes.
+Sitio del Dojo Katsuya Ishiyama (Altos de la Laguna, Maldonado, Uruguay):
+Karate Shotokan y Jiu-Jitsu Brasilero.
 
 ## Qué es
 
 Sitio estático + PWA. Sin backend, sin base de datos, sin costos de servidor.
 Las consultas e inscripciones salen por WhatsApp con mensaje pre-armado.
 
-- `index.html` — toda la app (contenido, estilos y lógica)
-- `img/` — fotos e íconos
-- `manifest.webmanifest` + `sw.js` — hacen que se pueda instalar en el celular
-  ("agregar a pantalla de inicio") y que abra sin conexión
+- `index.html`: la página (contenido, estilos y la animación del video al bajar).
+- `assets/`: el video (`film.mp4`), sus imágenes fijas, fotos, logo e íconos.
+- `manifest.webmanifest` + `sw.js`: hacen que se pueda instalar en el celular y que
+  abra sin conexión.
+- `img/`: fotos de la versión anterior, conservadas.
 
 ## Cómo actualizar contenido
 
-Horarios, precios y textos viven como datos dentro de `index.html`
-(buscar `DISCIPLINAS`, `CLASES`, `LIBROS`, `GLOSARIO`). Editar, guardar y volver
-a subir el archivo: GitHub Pages publica el cambio solo en 1-2 minutos.
+Este `index.html` es generado: no se edita a mano. La fuente está en el proyecto
+`dojo-ishiyama` (textos y horarios en `app/src/components/dojo/` y
+`app/src/scroll-scrub-scenes.ts`). Se regenera con
+`node export/build.js <puppeteer-core> --pages <carpeta>` y se copia acá.
 
 ## Publicación
 
-Hosteado con GitHub Pages desde este repositorio (Settings → Pages → main).
+Hosteado con GitHub Pages desde este repositorio (rama `main`). Publica solo en 1-2
+minutos después de subir.
