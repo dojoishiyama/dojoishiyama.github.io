@@ -7080,11 +7080,18 @@ html, body { overflow-x: clip; }
 .d-site .scroll-scrub__title { font-family: var(--d-display); font-weight: 600; letter-spacing: -0.01em; line-height: 0.92; max-width: 17ch; }
 .d-site .scroll-scrub__kicker { max-width: none; color: var(--d-ink); font-size: 1rem; font-weight: 500; letter-spacing: 0px; text-transform: none; }
 .d-site .scroll-scrub__tags li { border-color: var(--d-line); background: color-mix(in srgb, var(--d-ground) 70%, transparent); font-family: var(--d-display); font-size: 1rem; font-weight: 600; }
-.d-site .scroll-scrub__route { inset: auto 0px 0px; justify-content: flex-start; padding: 2rem var(--d-gutter) clamp(1rem, 3vw, 2rem); background: linear-gradient(to top, color-mix(in srgb, var(--d-ground) 88%, transparent), transparent); pointer-events: none; }
+.d-site .scroll-scrub__route { inset: auto 0px 0px; justify-content: flex-start; padding: 0 var(--d-gutter) clamp(1rem, 3vw, 2rem); pointer-events: none; }
 .d-site .scroll-scrub__route-button { pointer-events: auto; }
 .d-site .scroll-scrub__route-button { border-radius: 0px; font-family: var(--d-display); font-size: 0.95rem; font-weight: 600; }
 @media (max-width: 860px) {
   .d-site .scroll-scrub__chapter-pin, .d-site .scroll-scrub__chapter[data-align="right"] .scroll-scrub__chapter-pin { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+  .d-site .scroll-scrub__copy::before { inset: -4rem -3rem 0px; background: radial-gradient(
+      ellipse at 40% 60%,
+      color-mix(in srgb, var(--d-ground) 80%, transparent) 0%,
+      color-mix(in srgb, var(--d-ground) 50%, transparent) 50%,
+      transparent 74%
+    ); }
+  .d-site .scroll-scrub__title, .d-site .scroll-scrub__body, .d-site .scroll-scrub__kicker { text-shadow: 0 1px 16px color-mix(in srgb, var(--d-ground) 85%, transparent); }
 }
 .d-nav { position: fixed; z-index: 40; top: 0px; right: 0px; left: 0px; display: flex; align-items: center; gap: 2rem; height: 76px; padding: 0 var(--d-gutter); background: linear-gradient(to bottom, color-mix(in srgb, var(--d-ground) 88%, transparent), transparent); }
 .d-nav__brand { display: inline-flex; align-items: center; gap: 0.75rem; margin-right: auto; font-family: var(--d-display); font-size: 1.3rem; font-weight: 600; text-decoration: none; }
